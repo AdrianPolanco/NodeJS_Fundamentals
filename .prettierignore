@@ -1,0 +1,2 @@
+# Además de lo que ya ignora .gitignore (Prettier lo lee por defecto)
+package-lock.json

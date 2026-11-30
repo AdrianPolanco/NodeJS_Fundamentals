@@ -1,0 +1,11 @@
+{
+  // Compilación para producción: solo src/ (sin tests) hacia dist/.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true // Permite depurar dist/ viendo el .ts original
+  },
+  "include": ["src"]
+}
