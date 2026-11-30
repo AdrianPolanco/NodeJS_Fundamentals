@@ -3,7 +3,8 @@ name: payments
 # Infraestructura local para desarrollo. La aplicación Node.js corre fuera de Docker.
 # PostgreSQL entra en la fase 3 y RabbitMQ en la fase 6. Puedes levantar solo uno:
 #   docker compose up -d postgres
-# Observabilidad (fase 9) y Stripe CLI (fase 5) se añadirán cuando lleguen esas fases.
+# En la fase 9 se añadirán otel-collector, prometheus, tempo, loki y grafana.
+# Testcontainers, Stripe CLI, k6 y SonarQube no viven aquí (ver README, "Componentes y dónde viven").
 
 services:
   postgres:
@@ -31,7 +32,7 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?define RABBITMQ_USER en .env}
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?define RABBITMQ_PASSWORD en .env}
     ports:
-      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"   # AMQP
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672" # AMQP
       - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672" # Management UI
     volumes:
       - rabbitmq-data:/var/lib/rabbitmq
