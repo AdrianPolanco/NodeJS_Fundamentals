@@ -1,0 +1,8 @@
+# Normaliza finales de línea a LF en el repo y en el checkout, también en Windows
+# (gana sobre core.autocrlf). Prettier exige LF; sin esto, `format:check` falla en Windows.
+* text=auto eol=lf
+
+# Scripts de Windows, por si se agregan, conservan CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
