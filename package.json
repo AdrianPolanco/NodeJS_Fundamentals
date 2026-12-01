@@ -1,41 +1,48 @@
 {
-  "name": "payments",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Sistema de pagos en modo test para aprender Node.js, TypeScript y la operación de un sistema de pagos.",
-  "type": "module",
-  "engines": {
-    "node": ">=24 <25"
-  },
-  "scripts": {
-    "dev": "tsx watch src/main.ts",
-    "typecheck": "tsc",
-    "build": "tsc -p tsconfig.build.json",
-    "start": "node dist/main.js",
-    "test": "node --import tsx --test \"test/**/*.test.ts\"",
-    "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
-    "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
-    "lint": "eslint src test --max-warnings 0 --no-error-on-unmatched-pattern",
-    "lint:fix": "eslint src test --fix --no-error-on-unmatched-pattern",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/AdrianPolanco/Payments_System.git"
-  },
-  "bugs": {
-    "url": "https://github.com/AdrianPolanco/Payments_System/issues"
-  },
-  "homepage": "https://github.com/AdrianPolanco/Payments_System#readme",
-  "license": "ISC",
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^24.19.4",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "prettier": "3.10.1",
-    "tsx": "^4.23.15",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0"
-  }
+    "name": "payments",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Sistema de pagos en modo test para aprender Node.js, TypeScript y la operación de un sistema de pagos.",
+    "type": "module",
+    "engines": {
+        "node": ">=24 <25"
+    },
+    "scripts": {
+        "dev": "tsx watch src/main.ts",
+        "typecheck": "tsc",
+        "build": "tsc -p tsconfig.build.json",
+        "start": "node dist/main.js",
+        "test": "node --import tsx --test \"test/**/*.test.ts\"",
+        "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+        "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
+        "lint": "eslint src test --max-warnings 0 --no-error-on-unmatched-pattern",
+        "lint:fix": "eslint src test --fix --no-error-on-unmatched-pattern",
+        "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/AdrianPolanco/Payments_System.git"
+    },
+    "bugs": {
+        "url": "https://github.com/AdrianPolanco/Payments_System/issues"
+    },
+    "homepage": "https://github.com/AdrianPolanco/Payments_System#readme",
+    "license": "ISC",
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^24.19.4",
+        "@types/pg": "^8.23.1",
+        "eslint": "^10.16.0",
+        "eslint-config-prettier": "^10.1.9",
+        "prettier": "3.10.1",
+        "testcontainers": "^12.2.2",
+        "tsx": "^4.23.15",
+        "typescript": "~6.0.3",
+        "typescript-eslint": "^8.74.0"
+    },
+    "dependencies": {
+        "amqplib": "^2.4.3",
+        "dotenv": "^18.0.10",
+        "pg": "^8.23.1"
+    }
 }
