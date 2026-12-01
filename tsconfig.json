@@ -1,36 +1,36 @@
 {
-  // Configuración base: verifica tipos de todo el proyecto (código y tests) sin emitir archivos.
-  // `npm run typecheck` usa este archivo; `tsconfig.build.json` lo extiende para compilar a dist/.
-  "compilerOptions": {
-    // --- Entorno: Node 24 con ES modules ---
-    "target": "es2024", // Sintaxis que Node 24 ejecuta de forma nativa
-    "lib": ["es2024"], // APIs de JavaScript disponibles (sin DOM: no es un navegador)
-    "types": ["node"], // Carga @types/node (node:http, process, Buffer...)
-    "module": "nodenext", // Sigue las reglas de Node: "type": "module" => ESM
-    "moduleResolution": "nodenext",
+    // Configuración base: verifica tipos de todo el proyecto (código y tests) sin emitir archivos.
+    // `npm run typecheck` usa este archivo; `tsconfig.build.json` lo extiende para compilar a dist/.
+    "compilerOptions": {
+        // --- Entorno: Node 24 con ES modules ---
+        "target": "es2024", // Sintaxis que Node 24 ejecuta de forma nativa
+        "lib": ["es2024"], // APIs de JavaScript disponibles (sin DOM: no es un navegador)
+        "types": ["node"], // Carga @types/node (node:http, process, Buffer...)
+        "module": "nodenext", // Sigue las reglas de Node: "type": "module" => ESM
+        "moduleResolution": "nodenext",
 
-    // --- Imports y transformación ---
-    // Todo TypeScript está permitido (enum, parameter properties...): en desarrollo y tests lo ejecuta
-    // tsx (compila al vuelo con esbuild); en producción se compila con tsc a dist/.
-    "allowImportingTsExtensions": true, // Permite `import ... from "./x.ts"`
-    "rewriteRelativeImportExtensions": true, // Al compilar, reescribe "./x.ts" a "./x.js"
-    "verbatimModuleSyntax": true, // `import type` obligatorio para imports solo de tipos
-    "isolatedModules": true, // Cada archivo debe poder transformarse por separado (lo exige esbuild/tsx)
-    "moduleDetection": "force", // Todo archivo .ts es un módulo
-    "noUncheckedSideEffectImports": true,
+        // --- Imports y transformación ---
+        // Todo TypeScript está permitido (enum, parameter properties...): en desarrollo y tests lo ejecuta
+        // tsx (compila al vuelo con esbuild); en producción se compila con tsc a dist/.
+        "allowImportingTsExtensions": true, // Permite `import ... from "./x.ts"`
+        "rewriteRelativeImportExtensions": true, // Al compilar, reescribe "./x.ts" a "./x.js"
+        "verbatimModuleSyntax": true, // `import type` obligatorio para imports solo de tipos
+        "isolatedModules": true, // Cada archivo debe poder transformarse por separado (lo exige esbuild/tsx)
+        "moduleDetection": "force", // Todo archivo .ts es un módulo
+        "noUncheckedSideEffectImports": true,
 
-    // --- Chequeo de tipos ---
-    "strict": true,
-    "noUncheckedIndexedAccess": true, // arr[i] y obj[key] pueden ser undefined
-    "exactOptionalPropertyTypes": true, // `x?: T` no acepta `undefined` explícito
-    "noImplicitReturns": true,
-    "noImplicitOverride": true,
-    "noFallthroughCasesInSwitch": true,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true, // No re-verifica los .d.ts de node_modules
+        // --- Chequeo de tipos ---
+        "strict": true,
+        "noUncheckedIndexedAccess": true, // arr[i] y obj[key] pueden ser undefined
+        "exactOptionalPropertyTypes": true, // `x?: T` no acepta `undefined` explícito
+        "noImplicitReturns": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true, // No re-verifica los .d.ts de node_modules
 
-    // --- Salida ---
-    "noEmit": true // Solo verificar; compilar es trabajo de tsconfig.build.json
-  },
-  "include": ["src", "test"]
+        // --- Salida ---
+        "noEmit": true // Solo verificar; compilar es trabajo de tsconfig.build.json
+    },
+    "include": ["src", "test"]
 }
