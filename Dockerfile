@@ -9,7 +9,7 @@ WORKDIR /app
 
 # Primero solo los manifiestos: mientras no cambien, Docker reutiliza la capa de npm ci.
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --omit=dev --ignore-scripts
 
 COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
@@ -19,7 +19,7 @@ RUN npm run build
 FROM node:${NODE_VERSION}-alpine AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
 # --- Etapa 3: imagen final ---
 FROM node:${NODE_VERSION}-alpine AS runtime
