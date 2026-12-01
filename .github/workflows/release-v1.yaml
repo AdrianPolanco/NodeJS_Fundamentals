@@ -1,14 +1,13 @@
 name: Payments-Release-CI-V1
 
 # Se ejecuta al empujar un tag de versión (v1.0.0, v1.0.1, ...), no en cada push ni en PRs.
-# Publica la imagen en Docker Hub con tags 1.0.1, 1.0 y 1 (y latest).
+# Publica cada servicio en el MISMO repositorio de Docker Hub (<usuario>/payments),
+# distinguiéndolos por un prefijo en el tag: api-1.0.1, api-1.0 y api-1.
+# Para añadir otro servicio, agrega una entrada en la matriz de "publish".
 #
 # Requisitos en GitHub (Settings > Secrets and variables > Actions):
 #   - Variable (Variables):  DOCKERHUB_USERNAME  -> tu usuario de Docker Hub
 #   - Secreto  (Secrets):    DOCKERHUB_TOKEN     -> Personal Access Token con permiso "Read & Write"
-
-# Para dispararlo usar:
-# git tag v1.0.0 && git push origin v1.0.0
 on:
   push:
     tags:
@@ -18,7 +17,8 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: payments/payments-api
+  # Nombre del repositorio en Docker Hub (la imagen es <usuario>/<este valor>:<tag>).
+  IMAGE_NAME: payments
 
 jobs:
   verify:
@@ -47,9 +47,17 @@ jobs:
         run: npm test
 
   publish:
-    name: Build and push image
+    name: Build and push ${{ matrix.service }}
     needs: verify
     runs-on: ubuntu-latest
+    strategy:
+      # Si un servicio falla, los demás se publican igualmente.
+      fail-fast: false
+      matrix:
+        include:
+          - service: api
+            dockerfile: Dockerfile
+            context: .
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,15 +76,20 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
+          # Sin "latest": con varias imágenes en un repositorio, un único "latest"
+          # lo pisaría cada servicio y apuntaría a cualquiera de ellos.
+          flavor: |
+            latest=false
           tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
+            type=semver,pattern={{version}},prefix=${{ matrix.service }}-
+            type=semver,pattern={{major}}.{{minor}},prefix=${{ matrix.service }}-
+            type=semver,pattern={{major}},prefix=${{ matrix.service }}-
 
       - name: Build and push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          context: .
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
