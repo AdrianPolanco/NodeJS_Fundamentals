@@ -6,6 +6,9 @@ name: Payments-Release-CI-V1
 # Requisitos en GitHub (Settings > Secrets and variables > Actions):
 #   - Variable (Variables):  DOCKERHUB_USERNAME  -> tu usuario de Docker Hub
 #   - Secreto  (Secrets):    DOCKERHUB_TOKEN     -> Personal Access Token con permiso "Read & Write"
+
+# Para dispararlo usar:
+# git tag v1.0.0 && git push origin v1.0.0
 on:
   push:
     tags:
@@ -15,7 +18,7 @@ permissions:
   contents: read
 
 env:
-  IMAGE_NAME: payments-api
+  IMAGE_NAME: payments/payments-api
 
 jobs:
   verify:
