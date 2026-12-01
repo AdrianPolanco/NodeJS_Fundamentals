@@ -7,41 +7,41 @@ name: payments
 # Testcontainers, Stripe CLI, k6 y SonarQube no viven aquí (ver README, "Componentes y dónde viven").
 
 services:
-  postgres:
-    image: postgres:18.1-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:?define POSTGRES_DB en .env}
-      POSTGRES_USER: ${POSTGRES_USER:?define POSTGRES_USER en .env}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define POSTGRES_PASSWORD en .env}
-    ports:
-      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
-    volumes:
-      # Desde PostgreSQL 18 la imagen espera el volumen en /var/lib/postgresql (no en /data).
-      - postgres-data:/var/lib/postgresql
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
+    postgres:
+        image: postgres:18.1-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${POSTGRES_DB}
+            POSTGRES_USER: ${POSTGRES_USER}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+        ports:
+            - "127.0.0.1:${POSTGRES_PORT}:5432"
+        volumes:
+            # Desde PostgreSQL 18 la imagen espera el volumen en /var/lib/postgresql (no en /data).
+            - postgres-data:/var/lib/postgresql
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+            interval: 5s
+            timeout: 3s
+            retries: 10
 
-  rabbitmq:
-    image: rabbitmq:4.1-management-alpine
-    restart: unless-stopped
-    environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?define RABBITMQ_USER en .env}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?define RABBITMQ_PASSWORD en .env}
-    ports:
-      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672" # AMQP
-      - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672" # Management UI
-    volumes:
-      - rabbitmq-data:/var/lib/rabbitmq
-    healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
+    rabbitmq:
+        image: rabbitmq:4.1-management-alpine
+        restart: unless-stopped
+        environment:
+            RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+            RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+        ports:
+            - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672" # AMQP
+            - "127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672" # Management UI
+        volumes:
+            - rabbitmq-data:/var/lib/rabbitmq
+        healthcheck:
+            test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
 
 volumes:
-  postgres-data:
-  rabbitmq-data:
+    postgres-data:
+    rabbitmq-data:
