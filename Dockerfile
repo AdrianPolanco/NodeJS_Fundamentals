@@ -9,7 +9,7 @@ WORKDIR /app
 
 # Primero solo los manifiestos: mientras no cambien, Docker reutiliza la capa de npm ci.
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --ignore-scripts
+RUN npm ci --ignore-scripts
 
 COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
