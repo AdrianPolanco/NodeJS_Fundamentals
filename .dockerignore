@@ -1,0 +1,32 @@
+# Lo que NO debe entrar en el contexto de build. Ignorarlo acelera el build
+# y, sobre todo, evita que secretos acaben dentro de una capa de la imagen.
+
+# Secretos y configuración local
+.env
+.env.*
+certs/
+*.pem
+*.key
+
+# Se reinstalan y recompilan dentro del contenedor
+node_modules/
+dist/
+coverage/
+
+# Control de versiones y herramientas
+.git/
+.github/
+.claude/
+.vscode/
+.idea/
+
+# No forman parte de la imagen de ejecución
+test/
+*.md
+docker-compose.yaml
+Dockerfile
+.dockerignore
+.editorconfig
+.prettierrc.json
+.prettierignore
+eslint.config.js
