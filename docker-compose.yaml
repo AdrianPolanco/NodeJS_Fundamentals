@@ -7,6 +7,15 @@ name: payments
 # Testcontainers, Stripe CLI, k6 y SonarQube no viven aquí (ver README, "Componentes y dónde viven").
 
 services:
+    api:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        restart: unless-stopped
+        env_file:
+            - .env
+        ports:
+            - "${PORT:-3000}:3000"
     postgres:
         image: postgres:18.1-alpine
         restart: unless-stopped
