@@ -5,6 +5,7 @@ export interface EnvConfig {
     HTTPS: boolean;
     PRIVATE_KEY_PATH?: string;
     CERTIFICATE_PATH?: string;
+    SALT_ROUNDS: number;
 }
 
 export interface PostgresConfig {

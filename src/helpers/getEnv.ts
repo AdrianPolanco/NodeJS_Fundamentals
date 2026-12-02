@@ -16,6 +16,7 @@ const REQUIRED_ENV_VARS = [
     "RABBITMQ_HOST",
     "RABBITMQ_TIMEOUT",
     "HTTPS",
+    "SALT_ROUNDS"
 ] as const;
 
 type RequiredEnvVar = (typeof REQUIRED_ENV_VARS)[number];
@@ -53,6 +54,7 @@ export function getEnv(source: NodeJS.ProcessEnv = process.env): EnvConfig {
             RABBITMQ_HOST: raw.RABBITMQ_HOST,
             RABBITMQ_TIMEOUT: parsePort("RABBITMQ_TIMEOUT", raw.RABBITMQ_TIMEOUT),
         },
+        SALT_ROUNDS: Number(raw.SALT_ROUNDS)
     };
 }
 
