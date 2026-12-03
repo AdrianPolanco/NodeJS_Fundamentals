@@ -1,0 +1,46 @@
+{
+    // Los tests de integración necesitan Docker en ejecución.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Test: archivo actual",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            // Sin --test: el archivo corre en el mismo proceso que se depura.
+            "runtimeArgs": ["--import", "tsx"],
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+        },
+        {
+            "name": "Test: por nombre en el archivo actual",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "runtimeArgs": ["--import", "tsx", "--test-name-pattern=${input:testName}"],
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+        },
+        {
+            "name": "Test: todos",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            // --test crea un proceso por archivo; el depurador se adjunta a cada uno.
+            "runtimeArgs": ["--import", "tsx", "--test", "--test-concurrency=1"],
+            "args": ["test/**/*.test.ts"],
+            "autoAttachChildProcesses": true,
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "testName",
+            "type": "promptString",
+            "description": "Nombre (o expresión regular) del test"
+        }
+    ]
+}
