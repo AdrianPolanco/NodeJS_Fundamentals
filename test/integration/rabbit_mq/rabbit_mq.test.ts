@@ -1,5 +1,5 @@
 import { after, before, describe, it } from "node:test";
-import type { RabbitMQConfig } from "../../../src/interfaces/config.ts";
+import type { RabbitMQConfig } from "../../../src/interfaces/config.interface.ts";
 import { GenericContainer, Wait, type StartedTestContainer } from "testcontainers";
 import { connectToRabbitMQ, verifyRabbitMQConnection } from "../../../src/rabbit_mq/rabbitMq.ts";
 import assert from "assert";

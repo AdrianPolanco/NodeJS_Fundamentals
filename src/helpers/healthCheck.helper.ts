@@ -1,6 +1,6 @@
 import { verifyDatabaseConnection } from "../database/database.ts";
 import { verifyRabbitMQConnection } from "../rabbit_mq/rabbitMq.ts";
-import { getEnv } from "./getEnv.ts";
+import { getEnv } from "./getEnv.helper.ts";
 
 enum DependencyType {
     CRITICAL = "critical",

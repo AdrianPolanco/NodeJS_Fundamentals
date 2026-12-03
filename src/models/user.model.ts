@@ -1,6 +1,6 @@
-import type { Account } from "./account.ts";
+import type { Account } from "./account.model.ts";
 
-export type User = {
+export interface User {
     id: string;
     name: string;
     lastName: string;

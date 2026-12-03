@@ -1,6 +1,6 @@
-import type { Currency } from "./currency.enum.ts";
+import type { Currency } from "../enums/currency.enum.ts";
 
-export type Payment = {
+export interface Payment {
     id: string;
     originAccountId: string;
     destinationAccountId: string;

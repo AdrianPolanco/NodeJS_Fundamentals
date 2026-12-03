@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { getEnv } from "../../../src/helpers/getEnv.ts";
+import { getEnv } from "../../../src/helpers/getEnv.helper.ts";
 
 export const validEnv: NodeJS.ProcessEnv = {
     PORT: "3000",
@@ -17,6 +17,7 @@ export const validEnv: NodeJS.ProcessEnv = {
     RABBITMQ_UI_PORT: "15672",
     RABBITMQ_HOST: "localhost",
     RABBITMQ_TIMEOUT: "10000",
+    SALT_ROUNDS: "10",
 };
 
 describe("getEnv", () => {

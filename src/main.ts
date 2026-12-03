@@ -1,7 +1,7 @@
 import http from "node:http";
 import https, { type ServerOptions } from "node:https";
 import "dotenv/config";
-import { healthCheck } from "./helpers/healthCheck.ts";
+import { healthCheck } from "./helpers/healthCheck.helper.ts";
 import { readFileSync } from "node:fs";
 
 const { HTTPS, PRIVATE_KEY_PATH, CERTIFICATE_PATH } = process.env;

@@ -1,4 +1,4 @@
-import type { RabbitMQConfig } from "../interfaces/config.ts";
+import type { RabbitMQConfig } from "../interfaces/config.interface.ts";
 import amqp from "amqplib";
 import { RABBITMQ_STAGE, RabbitMQError } from "./error.ts";
 

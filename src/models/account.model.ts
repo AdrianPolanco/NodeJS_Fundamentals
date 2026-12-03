@@ -1,6 +1,6 @@
-import type { Payment } from "./payment.ts";
+import type { Payment } from "./payment.model.ts";
 
-export type Account = {
+export interface Account {
     id: string;
     userId: string;
     balance: number;
