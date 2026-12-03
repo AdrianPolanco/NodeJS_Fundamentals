@@ -49,6 +49,7 @@ describe("Database Integration Tests", () => {
     });
 
     after(async () => {
+        await database.pool.end();
         await postgresContainer.stop();
     });
 });

@@ -32,5 +32,3 @@ BEGIN
 END;
 $$;
 
-
-SELECT * FROM create_user_with_account('John', 'Doe', 'john.doe@example.com', 'hashed_password', 'USD');

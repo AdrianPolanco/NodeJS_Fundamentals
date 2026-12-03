@@ -1,6 +1,6 @@
-import { Client, Pool } from "pg";
+import { Pool, type PoolClient } from "pg";
 
-const pool = new Pool({
+export const pool = new Pool({
     host: process.env.POSTGRES_HOST,
     database: process.env.POSTGRES_DB,
     user: process.env.POSTGRES_USER,
@@ -9,9 +9,13 @@ const pool = new Pool({
     connectionTimeoutMillis: Number(process.env.POSTGRES_TIMEOUT ?? "10000"),
 });
 
+pool.on("error", (error) => {
+    console.error("Idle database client error:", error.message);
+});
+
 // Preeliminary function to get a database client from the pool
 // It'll change when using NestJS, but for now it's a simple function to get a client from the pool
-export async function getDatabaseClient(): Promise<Client> {
+export async function getDatabaseClient(): Promise<PoolClient> {
     try {
         const client = await pool.connect();
         return client;
@@ -25,13 +29,14 @@ export async function verifyDatabaseConnection(): Promise<{
     isSuccessful: boolean;
     error?: Error;
 }> {
+    const client = await getDatabaseClient();
     try {
-        const client = await getDatabaseClient();
         await client.query("SELECT 1");
-        await client.end();
         return { isSuccessful: true };
     } catch (error) {
         console.error("Error verifying database connection:", error);
         return { isSuccessful: false, error: error as Error };
+    } finally {
+        client.release();
     }
 }
